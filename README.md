@@ -2,16 +2,30 @@
 
 一个简约的个人计划管理工具。上方用时间与重要程度组成栅格，下方用表格管理任务。
 
-Windows 桌面应用，下载 EXE 即可运行，免安装，无需另外安装 .NET。
+提供两种免安装、核心功能完全离线的部署方式：
 
-[下载 v0.5.0](https://github.com/fanqin-zeng/cyber-secretary-working/releases/tag/v0.5.0) · [使用说明](使用说明.txt) · [MIT 协议](LICENSE)
+- **本地单文件 HTML 版（推荐 · 跨平台）**：下载单个 `.html` 文件，双击即可在任意现代浏览器（Chrome / Edge / Firefox / Safari）离线运行，无需启动本地服务。
+- **Windows 桌面 EXE 版**：下载自包含单文件 EXE 即可运行，免安装，无需另外安装 .NET。
 
-![CyberSecretray::Working 界面，包含示例任务](docs/screenshot.png)
+[下载 v0.6.0](https://github.com/fanqin-zeng/cyber-secretary-working/releases/tag/v0.6.0) · [使用说明](使用说明.txt) · [MIT 协议](LICENSE)
+
+![CyberSecretray::Working 本地 HTML 版界面（浅绿卡片）](docs/web-light.png)
+
+![CyberSecretray::Working 本地 HTML 版界面（午夜蓝）](docs/web-dark.png)
 
 ## 快速开始
 
-1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.5.0-win-x64.zip`。
-2. 解压后双击 `CyberSecretray-Working.exe`。也可下载单独的 `CyberSecretray-Working-v0.5.0-win-x64.exe` 直接运行。
+### 本地 HTML 版（Windows / macOS / Linux）
+
+1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.6.0-web.html`（或下载 `CyberSecretray-Working-v0.6.0-web.zip` 解压）。
+2. 双击 `CyberSecretray-Working-v0.6.0-web.html` 用浏览器打开即可使用，零外部依赖、完全离线可用。
+3. 数据自动保存至浏览器本地存储（并自动保留备份快照）；在底部「数据与备份」可导入/导出与桌面版完全互通的 `tasks.json`，在 Chrome / Edge 中还支持直接关联本机 `tasks.json` 自动落盘。
+4. 如需体验演示数据而不影响个人任务，可在浏览器地址栏末尾追加 `?demo=1`（或在空白页点击「体验示例数据」）。
+
+### Windows 桌面版
+
+1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.6.0-win-x64.zip`。
+2. 解压后双击 `CyberSecretray-Working.exe`。也可下载单独的 `CyberSecretray-Working-v0.6.0-win-x64.exe` 直接运行。
 3. 点击表格右上角的「新建任务」，填写任务信息。
 
 支持 Windows 10 / Windows 11 x64。核心功能离线可用，不需要管理员权限。首次启动为空任务列表，截图中的任务仅用于演示。
@@ -131,25 +145,32 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 应用包含规则、存储和界面集成检查。发布流程还会检查版本 tag、附件校验值与 EXE 中的版本号。测试使用独立临时目录，不写入个人任务。
 
 ```powershell
-# 生成带版本号的 ZIP、EXE 和 SHA256 校验文件
+# 仅构建本地单文件 HTML（无需 .NET SDK）
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-web.ps1
+
+# 运行 Web 核心规则测试（需要 Node.js）
+node .\tests\CyberSecretary.Web.Tests\core.test.mjs
+
+# 生成带版本号的 Windows EXE/ZIP、本地 HTML/ZIP 和 SHA256 校验文件
 powershell -NoProfile -ExecutionPolicy Bypass -File .\package.ps1
 
-# 使用独立目录启动演示，避免混入个人任务
+# 使用独立目录启动桌面版演示，避免混入个人任务
 .\release\CyberSecretray-Working.exe --demo --data-dir "D:\PlannerDemo"
 ```
 
 `--demo` 仅在指定目录尚无任务文件时生成示例任务；正常双击不会生成示例。
 
 ```text
-src/CyberSecretary/       WPF 界面与交互
+src/CyberSecretary/       WPF 桌面界面与交互
 src/CyberSecretary.Core/  任务规则、工作日与 JSON 存储
-tests/                   规则、存储及界面集成检查
+src/CyberSecretary.Web/   本地 HTML 版界面、10 套皮肤与核心引擎
+tests/                   C# 规则/界面集成检查与 Web 核心规则测试
 docs/                    界面预览
 notices/                 随运行时分发的许可文本
-build.ps1                检查与构建
-package.ps1              版本化打包
-scripts/                 发布版本号解析
-.github/workflows/       Windows 构建与 Release 发布
+build.ps1                桌面版检查与构建
+package.ps1              版本化打包（Windows EXE/ZIP + 本地 HTML/ZIP）
+scripts/                 发布版本号解析与单文件 HTML 构建
+.github/workflows/       Windows 与本地 HTML 构建及 Release 发布
 ```
 
 ## 自动发布 Release

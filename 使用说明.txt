@@ -1,7 +1,10 @@
 CyberSecretray::Working · 个人计划管理
 
 运行
-双击 release\CyberSecretray-Working.exe。支持 Windows 10 / Windows 11，64 位（x64）。
+1. 本地 HTML 版（跨平台推荐）：直接双击 CyberSecretray-Working.html 在任意现代浏览器打开即可使用，无需本地服务器、无需安装、完全离线。
+   任务自动保存至浏览器本地存储并保留备份；点击底部“数据与备份”可导入/导出与桌面版完全互通的 tasks.json，或在 Chrome/Edge 中直接关联本机 tasks.json 自动落盘。
+   地址栏附加 ?demo=1 可进入示例预览模式（不写入个人数据）。
+2. Windows 桌面版：双击 release\CyberSecretray-Working.exe。支持 Windows 10 / Windows 11，64 位（x64）。
 免安装，无需另外安装 .NET，无需管理员权限；核心功能离线可用。
 首次打开为空白任务列表。程序只有一个主界面，新建、编辑与规则说明使用弹窗。
 

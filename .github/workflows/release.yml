@@ -47,12 +47,15 @@ jobs:
           "tag=$($release.Tag)" >> $env:GITHUB_OUTPUT
           "version=$($release.Version)" >> $env:GITHUB_OUTPUT
 
-      - name: Run checks and build the self-contained EXE and ZIP
+      - name: Run web core tests
+        run: node ./tests/CyberSecretary.Web.Tests/core.test.mjs
+
+      - name: Run checks and build Windows EXE/ZIP and local HTML release
         env:
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: ./package.ps1 -Tag $env:RELEASE_TAG
 
-      - name: Verify package checksums and Windows version
+      - name: Verify package checksums, Windows version, and HTML integrity
         env:
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
@@ -66,6 +69,10 @@ jobs:
           $exe = Get-Item -LiteralPath (Join-Path $directory "CyberSecretray-Working-$env:RELEASE_TAG-win-x64.exe")
           $actualVersion = ($exe.VersionInfo.ProductVersion -split '\+')[0]
           if ($actualVersion -cne $env:RELEASE_VERSION) { throw "Wrong EXE version: $actualVersion" }
+          $htmlPath = Join-Path $directory "CyberSecretray-Working-$env:RELEASE_TAG-web.html"
+          $htmlContent = Get-Content -LiteralPath $htmlPath -Raw -Encoding UTF8
+          if ($htmlContent -match '<!-- INLINE_|{{APP_VERSION}}') { throw 'Unresolved placeholder in built HTML' }
+          if (-not $htmlContent.Contains("v$env:RELEASE_VERSION")) { throw 'Missing version string in built HTML' }
 
       - name: Save build artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -109,5 +116,7 @@ jobs:
           fi
           gh release upload "$RELEASE_TAG" --repo "$GH_REPO" --clobber \
             "CyberSecretray-Working-$RELEASE_TAG-win-x64.exe" \
-            "CyberSecretray-Working-$RELEASE_TAG-win-x64.zip" SHA256SUMS.txt
+            "CyberSecretray-Working-$RELEASE_TAG-win-x64.zip" \
+            "CyberSecretray-Working-$RELEASE_TAG-web.html" \
+            "CyberSecretray-Working-$RELEASE_TAG-web.zip" SHA256SUMS.txt
           gh release edit "$RELEASE_TAG" --repo "$GH_REPO" --draft=false
