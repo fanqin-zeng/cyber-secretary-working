@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.6.1 · 2026-12-19
+
+- 修复本地 HTML 版任务列表因固定 `max-height: 480px` 导致高屏下任务被截断、底部出现大块空白的问题；任务表格现随任务数量自然展开并充分利用视口高度，不再产生嵌套截断。
+
 ## v0.6.0 · 2026-12-18
 
 - 新增**本地单文件 HTML 部署版本**（`CyberSecretray-Working-v0.6.0-web.html` 与 `CyberSecretray-Working-v0.6.0-web.zip`），无需服务器、无需安装、零外部 CDN 依赖，下载后双击即可在浏览器离线运行，支持 Windows / macOS / Linux。

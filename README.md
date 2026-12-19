@@ -7,7 +7,7 @@
 - **本地单文件 HTML 版（推荐 · 跨平台）**：下载单个 `.html` 文件，双击即可在任意现代浏览器（Chrome / Edge / Firefox / Safari）离线运行，无需启动本地服务。
 - **Windows 桌面 EXE 版**：下载自包含单文件 EXE 即可运行，免安装，无需另外安装 .NET。
 
-[下载 v0.6.0](https://github.com/fanqin-zeng/cyber-secretary-working/releases/tag/v0.6.0) · [使用说明](使用说明.txt) · [MIT 协议](LICENSE)
+[下载 v0.6.1](https://github.com/fanqin-zeng/cyber-secretary-working/releases/tag/v0.6.1) · [使用说明](使用说明.txt) · [MIT 协议](LICENSE)
 
 ![CyberSecretray::Working 本地 HTML 版界面（浅绿卡片）](docs/web-light.png)
 
@@ -17,15 +17,15 @@
 
 ### 本地 HTML 版（Windows / macOS / Linux）
 
-1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.6.0-web.html`（或下载 `CyberSecretray-Working-v0.6.0-web.zip` 解压）。
-2. 双击 `CyberSecretray-Working-v0.6.0-web.html` 用浏览器打开即可使用，零外部依赖、完全离线可用。
+1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.6.1-web.html`（或下载 `CyberSecretray-Working-v0.6.1-web.zip` 解压）。
+2. 双击 `CyberSecretray-Working-v0.6.1-web.html` 用浏览器打开即可使用，零外部依赖、完全离线可用。
 3. 数据自动保存至浏览器本地存储（并自动保留备份快照）；在底部「数据与备份」可导入/导出与桌面版完全互通的 `tasks.json`，在 Chrome / Edge 中还支持直接关联本机 `tasks.json` 自动落盘。
 4. 如需体验演示数据而不影响个人任务，可在浏览器地址栏末尾追加 `?demo=1`（或在空白页点击「体验示例数据」）。
 
 ### Windows 桌面版
 
-1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.6.0-win-x64.zip`。
-2. 解压后双击 `CyberSecretray-Working.exe`。也可下载单独的 `CyberSecretray-Working-v0.6.0-win-x64.exe` 直接运行。
+1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.6.1-win-x64.zip`。
+2. 解压后双击 `CyberSecretray-Working.exe`。也可下载单独的 `CyberSecretray-Working-v0.6.1-win-x64.exe` 直接运行。
 3. 点击表格右上角的「新建任务」，填写任务信息。
 
 支持 Windows 10 / Windows 11 x64。核心功能离线可用，不需要管理员权限。首次启动为空任务列表，截图中的任务仅用于演示。

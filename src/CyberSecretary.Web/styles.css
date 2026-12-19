@@ -1280,8 +1280,6 @@ button {
 .table-scroll {
   flex: 1;
   overflow-x: auto;
-  overflow-y: auto;
-  max-height: 480px;
 }
 
 .task-table {
