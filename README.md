@@ -7,7 +7,7 @@
 - **本地单文件 HTML 版（推荐 · 跨平台）**：下载单个 `.html` 文件，双击即可在任意现代浏览器（Chrome / Edge / Firefox / Safari）离线运行，无需启动本地服务。
 - **Windows 桌面 EXE 版**：下载自包含单文件 EXE 即可运行，免安装，无需另外安装 .NET。
 
-[下载 v0.6.2](https://github.com/fanqin-zeng/cyber-secretary-working/releases/tag/v0.6.2) · [使用说明](使用说明.txt) · [MIT 协议](LICENSE)
+[下载 v0.7.0](https://github.com/fanqin-zeng/cyber-secretary-working/releases/tag/v0.7.0) · [使用说明](使用说明.txt) · [MIT 协议](LICENSE)
 
 ![CyberSecretray::Working 本地 HTML 版界面（浅绿卡片）](docs/web-light.png)
 
@@ -17,15 +17,15 @@
 
 ### 本地 HTML 版（Windows / macOS / Linux）
 
-1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.6.2-web.html`（或下载 `CyberSecretray-Working-v0.6.2-web.zip` 解压）。
-2. 双击 `CyberSecretray-Working-v0.6.2-web.html` 用浏览器打开即可使用，零外部依赖、完全离线可用。
+1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.7.0-web.html`（或下载 `CyberSecretray-Working-v0.7.0-web.zip` 解压）。
+2. 双击 `CyberSecretray-Working-v0.7.0-web.html` 用浏览器打开即可使用，零外部依赖、完全离线可用。
 3. 数据自动保存至浏览器本地存储（并自动保留备份快照）；在底部「数据与备份」可导入/导出与桌面版完全互通的 `tasks.json`，在 Chrome / Edge 中还支持直接关联本机 `tasks.json` 自动落盘。
 4. 如需体验演示数据而不影响个人任务，可在浏览器地址栏末尾追加 `?demo=1`（或在空白页点击「体验示例数据」）。
 
 ### Windows 桌面版
 
-1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.6.2-win-x64.zip`。
-2. 解压后双击 `CyberSecretray-Working.exe`。也可下载单独的 `CyberSecretray-Working-v0.6.2-win-x64.exe` 直接运行。
+1. 在 [Releases](https://github.com/fanqin-zeng/cyber-secretary-working/releases) 下载 `CyberSecretray-Working-v0.7.0-win-x64.zip`。
+2. 解压后双击 `CyberSecretray-Working.exe`。也可下载单独的 `CyberSecretray-Working-v0.7.0-win-x64.exe` 直接运行。
 3. 点击表格右上角的「新建任务」，填写任务信息。
 
 支持 Windows 10 / Windows 11 x64。核心功能离线可用，不需要管理员权限。首次启动为空任务列表，截图中的任务仅用于演示。
@@ -66,7 +66,24 @@
 
 ## 皮肤与窗口
 
-点击左下角「工作日规则」右侧的「皮肤」，可切换 5 套明亮皮肤和 5 套黑暗皮肤。选择立即生效并保存在本机。主窗口的标题栏和外框也会随皮肤切换，可拖动标题栏、双击最大化或拖动边缘缩放。
+点击左下角「工作日规则」右侧的「皮肤」，可在 8 个分类共 40 套皮肤中切换。选择立即生效并保存在本机。
+
+![主题皮肤一览](docs/skins.jpg)
+
+| 分类 | 皮肤 |
+| --- | --- |
+| 简约 · 明亮 | 浅绿卡片、暖白无框、蓝灰、暖砂、浅藤紫、纯白极简、樱粉、冰川 |
+| 简约 · 黑暗 | 石墨、午夜蓝、墨绿、暗紫、深栗、纯黑极简、极夜、酒红 |
+| 东方 Project 印象 | 博丽灵梦印象（红白、阴阳玉、御札、鸟居）、魔理沙印象（黑金魔女、星屑、八卦炉）、帕秋莉印象（紫粉竖条、新月、魔导书、七曜）、射命丸文印象（红枫、天狗团扇、鸦羽） |
+| 萌宠伙伴 | 彩虹猫、卡皮巴拉、猫猫、快乐小狗 |
+| 自然 · 意境 | 自由田野、浪漫星空、禅、极光 |
+| 质感 · 材料 | 金属质感、金属 · 枪灰、泡沫、大理石 |
+| 都市 · 潮流 | 都市男人、麦麦、赛博霓虹、地铁线路 |
+| 复古 · 怀旧 | Windows 经典、掌机绿屏、复古终端、旧报纸 |
+
+主题皮肤提供两种形态：皮肤面板右上角的「图案装饰」开关打开时为**图案版**（背景纹理、页头插画、品牌徽标与栅格水印），关闭后为**简约版**（仅保留配色、圆角与字体等基调）。所有图案均为内联 SVG / CSS 渐变，完全离线；各「印象」皮肤为同人风格致意，插画均为原创简笔，不包含官方商标或素材。
+
+Windows 桌面版同步提供同名的 40 套配色（纯色版）。主窗口的标题栏和外框也会随皮肤切换，可拖动标题栏、双击最大化或拖动边缘缩放。
 
 ## 工作日规则
 
@@ -163,7 +180,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\package.ps1
 ```text
 src/CyberSecretary/       WPF 桌面界面与交互
 src/CyberSecretary.Core/  任务规则、工作日与 JSON 存储
-src/CyberSecretary.Web/   本地 HTML 版界面、10 套皮肤与核心引擎
+src/CyberSecretary.Web/   本地 HTML 版界面、核心引擎与 40 套皮肤（skins.css 为主题皮肤包）
 tests/                   C# 规则/界面集成检查与 Web 核心规则测试
 docs/                    界面预览
 notices/                 随运行时分发的许可文本

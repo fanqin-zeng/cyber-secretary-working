@@ -201,10 +201,12 @@ public partial class MainWindow : Window
     private void SkinClick(object sender, RoutedEventArgs e)
     {
         var menu = new ContextMenu { PlacementTarget = SkinButton, Placement = PlacementMode.Top };
-        foreach (var group in Appearance.Skins.GroupBy(skin => skin.Dark))
+        bool first = true;
+        foreach (var group in Appearance.Skins.GroupBy(skin => skin.Category))
         {
-            if (group.Key) menu.Items.Add(new Separator());
-            menu.Items.Add(new MenuItem { Header = group.Key ? "黑暗" : "明亮", IsEnabled = false });
+            if (!first) menu.Items.Add(new Separator());
+            first = false;
+            menu.Items.Add(new MenuItem { Header = group.Key, IsEnabled = false });
             foreach (var skin in group)
             {
                 var item = new MenuItem { Header = skin.Name, IsCheckable = true, IsChecked = skin == _skin };

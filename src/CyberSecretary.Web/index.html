@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-skin="sage" data-dark="false">
+<html lang="zh-CN" data-skin="sage" data-dark="false" data-art="on">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -202,10 +202,17 @@
 
   <!-- SKIN POPOVER -->
   <div class="skin-popover" id="skinPopover" role="dialog" aria-label="皮肤切换">
-    <div class="skin-group-label">明亮 · Light</div>
-    <div class="skin-grid" id="skinGridLight"></div>
-    <div class="skin-group-label">黑暗 · Dark</div>
-    <div class="skin-grid" id="skinGridDark"></div>
+    <div class="skin-popover-head">
+      <div>
+        <div class="skin-popover-title">皮肤</div>
+        <div class="skin-popover-sub">主题皮肤可在图案版与简约版之间切换</div>
+      </div>
+      <button type="button" class="art-toggle is-on" id="artToggle" role="switch" aria-checked="true" title="开启：显示插画与纹理；关闭：主题皮肤仅保留配色">
+        <span class="art-toggle-track"></span>
+        <span>图案装饰</span>
+      </button>
+    </div>
+    <div id="skinGroups"></div>
   </div>
 
   <!-- TASK CREATE / EDIT MODAL -->

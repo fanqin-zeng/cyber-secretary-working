@@ -16,6 +16,7 @@ if ([string]::IsNullOrWhiteSpace($Version)) {
 
 $htmlTemplate = Get-Content -LiteralPath (Join-Path $webDir 'index.html') -Raw -Encoding UTF8
 $styles = Get-Content -LiteralPath (Join-Path $webDir 'styles.css') -Raw -Encoding UTF8
+$skinStyles = Get-Content -LiteralPath (Join-Path $webDir 'skins.css') -Raw -Encoding UTF8
 $coreJs = Get-Content -LiteralPath (Join-Path $webDir 'core.js') -Raw -Encoding UTF8
 $appJs = Get-Content -LiteralPath (Join-Path $webDir 'app.js') -Raw -Encoding UTF8
 $calLicense = Get-Content -LiteralPath (Join-Path $calendarsDir 'LICENSE') -Raw -Encoding UTF8
@@ -35,7 +36,7 @@ function Escape-ScriptBody([string]$text) {
 }
 
 $inlineCalendarsScript = "<script>`nwindow.__BUILTIN_CALENDARS__ = $(Escape-ScriptBody $calendarsArrayJson);`nwindow.__CALENDAR_LICENSE__ = $(Escape-ScriptBody $licenseJson);`n</script>"
-$inlineStyles = "<style>`n$styles`n</style>"
+$inlineStyles = "<style>`n$styles`n$skinStyles`n</style>"
 $inlineCore = "<script>`n$(Escape-ScriptBody $coreJs)`n</script>"
 $inlineApp = "<script>`n$(Escape-ScriptBody $appJs)`n</script>"
 

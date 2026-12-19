@@ -32,18 +32,63 @@
   const VISIBLE_DAYS = 31;
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  const SKINS = [
-    { id: 'sage', name: '浅绿卡片', dark: false, swatches: ['#edf2ef', '#ffffff', '#266f5f'] },
-    { id: 'paper', name: '暖白无框', dark: false, swatches: ['#faf8f4', '#f2eee6', '#226a60'] },
-    { id: 'mist', name: '蓝灰', dark: false, swatches: ['#e9f0f8', '#fbfdff', '#255ca8'] },
-    { id: 'sand', name: '暖砂', dark: false, swatches: ['#f5eee4', '#fffdf9', '#8e4d30'] },
-    { id: 'lilac', name: '浅藤紫', dark: false, swatches: ['#f0ecf8', '#fefdff', '#67459a'] },
-    { id: 'graphite', name: '石墨', dark: true, swatches: ['#131518', '#1b1e22', '#9bc3ef'] },
-    { id: 'midnight', name: '午夜蓝', dark: true, swatches: ['#0d1524', '#141f34', '#82b2ff'] },
-    { id: 'forest', name: '墨绿', dark: true, swatches: ['#0f1a16', '#162520', '#86d3ac'] },
-    { id: 'plum', name: '暗紫', dark: true, swatches: ['#171220', '#211a2c', '#c8a4f6'] },
-    { id: 'ember', name: '深栗', dark: true, swatches: ['#1d1511', '#271e18', '#f0b288'] }
+  const SKIN_GROUPS = [
+    { id: 'light', name: '简约 · 明亮', hint: '纯色 · 低干扰' },
+    { id: 'dark', name: '简约 · 黑暗', hint: '纯色 · 护眼' },
+    { id: 'touhou', name: '东方 Project 印象', hint: '幻想乡' },
+    { id: 'pets', name: '萌宠伙伴', hint: '治愈系' },
+    { id: 'nature', name: '自然 · 意境', hint: '风景与留白' },
+    { id: 'material', name: '质感 · 材料', hint: '金属与玻璃' },
+    { id: 'urban', name: '都市 · 潮流', hint: '街头与霓虹' },
+    { id: 'retro', name: '复古 · 怀旧', hint: '像素与终端' }
   ];
+
+  // art: true = 主题皮肤，提供「图案版」与「简约版」两种形态（由图案装饰开关切换）
+  const SKINS = [
+    { id: 'sage', name: '浅绿卡片', group: 'light', dark: false, swatches: ['#edf2ef', '#ffffff', '#266f5f'] },
+    { id: 'paper', name: '暖白无框', group: 'light', dark: false, swatches: ['#faf8f4', '#f2eee6', '#226a60'] },
+    { id: 'mist', name: '蓝灰', group: 'light', dark: false, swatches: ['#e9f0f8', '#fbfdff', '#255ca8'] },
+    { id: 'sand', name: '暖砂', group: 'light', dark: false, swatches: ['#f5eee4', '#fffdf9', '#8e4d30'] },
+    { id: 'lilac', name: '浅藤紫', group: 'light', dark: false, swatches: ['#f0ecf8', '#fefdff', '#67459a'] },
+    { id: 'snow', name: '纯白极简', group: 'light', dark: false, swatches: ['#f6f6f4', '#ffffff', '#141414'] },
+    { id: 'sakura', name: '樱粉', group: 'light', dark: false, swatches: ['#fbf1f4', '#fffbfc', '#c2416b'] },
+    { id: 'glacier', name: '冰川', group: 'light', dark: false, swatches: ['#edf5f7', '#fbfeff', '#1a7a8c'] },
+    { id: 'graphite', name: '石墨', group: 'dark', dark: true, swatches: ['#131518', '#1b1e22', '#9bc3ef'] },
+    { id: 'midnight', name: '午夜蓝', group: 'dark', dark: true, swatches: ['#0d1524', '#141f34', '#82b2ff'] },
+    { id: 'forest', name: '墨绿', group: 'dark', dark: true, swatches: ['#0f1a16', '#162520', '#86d3ac'] },
+    { id: 'plum', name: '暗紫', group: 'dark', dark: true, swatches: ['#171220', '#211a2c', '#c8a4f6'] },
+    { id: 'ember', name: '深栗', group: 'dark', dark: true, swatches: ['#1d1511', '#271e18', '#f0b288'] },
+    { id: 'ink', name: '纯黑极简', group: 'dark', dark: true, swatches: ['#000000', '#161616', '#f4f4f4'] },
+    { id: 'nord', name: '极夜', group: 'dark', dark: true, swatches: ['#242933', '#3b4252', '#88c0d0'] },
+    { id: 'wine', name: '酒红', group: 'dark', dark: true, swatches: ['#1a0e12', '#2e1a21', '#e88aa6'] },
+    { id: 'reimu', name: '博丽灵梦印象', group: 'touhou', dark: false, art: true, swatches: ['#ffffff', '#c8102e', '#2c1a1a'] },
+    { id: 'marisa', name: '魔理沙印象', group: 'touhou', dark: true, art: true, swatches: ['#121018', '#f7f2e7', '#f2c94c'] },
+    { id: 'patchouli', name: '帕秋莉印象', group: 'touhou', dark: false, art: true, swatches: ['#f4eff9', '#d678aa', '#8a4fb5'] },
+    { id: 'aya', name: '射命丸文印象', group: 'touhou', dark: false, art: true, swatches: ['#f8f4ef', '#c83228', '#242026'] },
+    { id: 'nyan', name: '彩虹猫', group: 'pets', dark: true, art: true, swatches: ['#0c2348', '#ffcc99', '#ff99cc'] },
+    { id: 'capybara', name: '卡皮巴拉', group: 'pets', dark: false, art: true, swatches: ['#89c4d6', '#f2a52a', '#a2622c'] },
+    { id: 'cat', name: '猫猫', group: 'pets', dark: false, art: true, swatches: ['#ffffff', '#f7c688', '#d46b7e'] },
+    { id: 'happydog', name: '快乐小狗', group: 'pets', dark: false, art: true, swatches: ['#f2b25c', '#fff6e6', '#2f7fd1'] },
+    { id: 'meadow', name: '自由田野', group: 'nature', dark: false, art: true, swatches: ['#d9ebf6', '#ffd166', '#4a8a2c'] },
+    { id: 'starry', name: '浪漫星空', group: 'nature', dark: true, art: true, swatches: ['#0a0a22', '#8c6eff', '#ffc1e3'] },
+    { id: 'zen', name: '禅', group: 'nature', dark: false, art: true, swatches: ['#f1eee5', '#1f1d19', '#3f5a46'] },
+    { id: 'aurora', name: '极光', group: 'nature', dark: true, art: true, swatches: ['#06141a', '#9b7bff', '#6cf2c2'] },
+    { id: 'metal', name: '金属质感', group: 'material', dark: false, art: true, swatches: ['#d8dbdf', '#fafbfb', '#3b6ea5'] },
+    { id: 'gunmetal', name: '金属 · 枪灰', group: 'material', dark: true, art: true, swatches: ['#1a1d21', '#4a525c', '#c9d3de'] },
+    { id: 'bubble', name: '泡沫', group: 'material', dark: false, art: true, swatches: ['#bdefff', '#e6c6ff', '#1789b0'] },
+    { id: 'marble', name: '大理石', group: 'material', dark: false, art: true, swatches: ['#f7f5f1', '#a29a8e', '#8a6a2c'] },
+    { id: 'urban', name: '都市男人', group: 'urban', dark: true, art: true, swatches: ['#15171a', '#3b4047', '#c98d55'] },
+    { id: 'mcd', name: '麦麦', group: 'urban', dark: false, art: true, swatches: ['#ffc72c', '#fffdf7', '#da291c'] },
+    { id: 'cyber', name: '赛博霓虹', group: 'urban', dark: true, art: true, swatches: ['#090511', '#ff2fb3', '#00e5ff'] },
+    { id: 'metro', name: '地铁线路', group: 'urban', dark: false, art: true, swatches: ['#e4002b', '#97d700', '#0072ce'] },
+    { id: 'win98', name: 'Windows 经典', group: 'retro', dark: false, art: true, swatches: ['#008080', '#c0c0c0', '#000080'] },
+    { id: 'gameboy', name: '掌机绿屏', group: 'retro', dark: false, art: true, swatches: ['#9bbc0f', '#306230', '#0f380f'] },
+    { id: 'terminal', name: '复古终端', group: 'retro', dark: true, art: true, swatches: ['#040904', '#0b1b0b', '#39ff6a'] },
+    { id: 'newspaper', name: '旧报纸', group: 'retro', dark: false, art: true, swatches: ['#e9e3d3', '#f4f0e4', '#1a1815'] }
+  ];
+
+  // 已下线皮肤的旧 id → 替代皮肤
+  const SKIN_ALIASES = { linedog: 'cat', memecat: 'cat', remilia: 'aya', kokoro: 'aya' };
 
   const REST_RULES = [
     {
@@ -111,6 +156,7 @@
     filter: 'all', // all | pending | overdue | completed
     searchQuery: '',
     skinId: store.loadSkin('sage'),
+    skinArt: store.loadSkinArt(true),
     today: dateOnly(new Date()),
     lastRefreshDateKey: '',
     firstVisibleDay: 0,
@@ -182,8 +228,8 @@
     btnDataSync: $('btnDataSync'),
 
     skinPopover: $('skinPopover'),
-    skinGridLight: $('skinGridLight'),
-    skinGridDark: $('skinGridDark'),
+    skinGroups: $('skinGroups'),
+    artToggle: $('artToggle'),
 
     taskModal: $('taskModal'),
     taskModalTitle: $('taskModalTitle'),
@@ -284,11 +330,13 @@
 
   /* ==================== SKINS ==================== */
   function applySkin(skinId, savePref = true) {
-    const skin = SKINS.find((s) => s.id === skinId) || SKINS[0];
+    const resolvedId = SKIN_ALIASES[skinId] || skinId;
+    const skin = SKINS.find((s) => s.id === resolvedId) || SKINS[0];
     state.skinId = skin.id;
     document.documentElement.setAttribute('data-skin', skin.id);
     document.documentElement.setAttribute('data-dark', skin.dark ? 'true' : 'false');
-    dom.footerSkinLabel.textContent = `皮肤 · ${skin.name}`;
+    document.documentElement.setAttribute('data-art', state.skinArt ? 'on' : 'off');
+    dom.footerSkinLabel.textContent = `皮肤 · ${skin.name}${skin.art && !state.skinArt ? '（简约）' : ''}`;
     dom.footerSkinSwatch.style.background = skin.swatches[2];
     if (savePref) {
       try { store.saveSkin(skin.id); } catch { /* ignore */ }
@@ -296,17 +344,40 @@
     renderSkinPopover();
   }
 
+  function setSkinArt(enabled) {
+    state.skinArt = Boolean(enabled);
+    try { store.saveSkinArt(state.skinArt); } catch { /* ignore */ }
+    applySkin(state.skinId, false);
+  }
+
   function renderSkinPopover() {
-    const renderGroup = (container, darkFlag) => {
-      container.innerHTML = '';
-      for (const skin of SKINS.filter((s) => s.dark === darkFlag)) {
+    dom.artToggle.classList.toggle('is-on', state.skinArt);
+    dom.artToggle.setAttribute('aria-checked', state.skinArt ? 'true' : 'false');
+    dom.skinGroups.innerHTML = '';
+    for (const group of SKIN_GROUPS) {
+      const members = SKINS.filter((s) => s.group === group.id);
+      if (members.length === 0) continue;
+      const label = document.createElement('div');
+      label.className = 'skin-group-label';
+      const title = document.createElement('span');
+      title.textContent = group.name;
+      const hint = document.createElement('span');
+      hint.className = 'skin-group-hint';
+      hint.textContent = group.hint;
+      label.append(title, hint);
+      const grid = document.createElement('div');
+      grid.className = 'skin-grid';
+      for (const skin of members) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'skin-option' + (skin.id === state.skinId ? ' is-active' : '');
         btn.setAttribute('data-skin-id', skin.id);
+        btn.title = `${skin.name} · ${skin.dark ? '深色' : '浅色'}${skin.art ? ' · 含图案版' : ''}`;
         const name = document.createElement('span');
         name.className = 'skin-option-name';
         name.textContent = skin.name;
+        const meta = document.createElement('span');
+        meta.className = 'skin-option-meta';
         const swatches = document.createElement('span');
         swatches.className = 'skin-swatches';
         for (const color of skin.swatches) {
@@ -314,17 +385,18 @@
           dot.style.background = color;
           swatches.appendChild(dot);
         }
-        btn.append(name, swatches);
+        meta.appendChild(swatches);
+        btn.append(name, meta);
         btn.addEventListener('click', () => {
           applySkin(skin.id, true);
           closePopovers();
-          showToast(`已切换至「${skin.name}」皮肤`);
+          const variant = skin.art ? (state.skinArt ? '（图案版）' : '（简约版）') : '';
+          showToast(`已切换至「${skin.name}」皮肤${variant}`);
         });
-        container.appendChild(btn);
+        grid.appendChild(btn);
       }
-    };
-    renderGroup(dom.skinGridLight, false);
-    renderGroup(dom.skinGridDark, true);
+      dom.skinGroups.append(label, grid);
+    }
   }
 
   function toggleSkinPopover() {
@@ -679,7 +751,7 @@
           ? 'var(--muted)'
           : lead.status === TaskState.Overdue
             ? 'var(--critical-bar)'
-            : 'var(--accent)';
+            : 'var(--node, var(--accent))';
 
       if (!isCluster && lead.status === TaskState.Completed) {
         group.appendChild(svgEl('circle', {
@@ -701,7 +773,7 @@
           const countText = svgEl('text', {
             x: cx,
             y: cy + 0.3,
-            fill: lead.status === TaskState.Overdue ? '#ffffff' : 'var(--accent-ink)',
+            fill: lead.status === TaskState.Overdue ? '#ffffff' : 'var(--node-ink, var(--accent-ink))',
             class: 'node-count'
           });
           countText.textContent = items.length > 99 ? '+' : String(items.length);
@@ -1630,6 +1702,14 @@
     dom.btnSkinPicker.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleSkinPopover();
+    });
+    dom.artToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSkinArt(!state.skinArt);
+      const current = SKINS.find((s) => s.id === state.skinId);
+      showToast(state.skinArt
+        ? '已开启图案装饰：主题皮肤显示插画与纹理'
+        : `已切换为简约版${current && current.art ? `：「${current.name}」仅保留配色` : '：主题皮肤仅保留配色'}`);
     });
     dom.btnDataSync.addEventListener('click', () => {
       updateFsSyncUI();

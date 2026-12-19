@@ -191,6 +191,13 @@ check(store.loadRestDayRule() === RestDayRule.Huawei, 'existing data defaults to
 store.saveRestDayRule(RestDayRule.OneDayWeekend);
 store.saveRestDayRule(RestDayRule.NoRestDays);
 check(store.loadRestDayRule() === RestDayRule.NoRestDays && mockStorage.getItem(store.keys.tasks) === null, 'rest day preference persists separately from tasks');
+check(store.loadSkin() === 'sage' && store.loadSkinArt() === true, 'skin defaults to sage with illustrated themes enabled');
+store.saveSkin('reimu');
+store.saveSkinArt(false);
+check(store.loadSkin() === 'reimu' && store.loadSkinArt(true) === false && mockStorage.getItem(store.keys.skinArt) === 'off', 'skin and pattern preference persist independently');
+mockStorage.setItem(store.keys.skinArt, 'garbage');
+check(store.loadSkinArt(true) === true && store.loadSkinArt(false) === false, 'unknown pattern preference falls back to default');
+store.saveSkinArt(true);
 
 const legacyJson = JSON.stringify([
   { Title: 'legacy', Status: 'NotStarted', Collaborators: null },

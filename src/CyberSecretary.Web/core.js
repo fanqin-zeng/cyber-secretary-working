@@ -646,6 +646,7 @@
         damaged: `${prefix}:tasks_damaged`,
         restRule: `${prefix}:rest_day_rule`,
         skin: `${prefix}:skin`,
+        skinArt: `${prefix}:skin_art`,
         calendars: `${prefix}:custom_calendars`
       };
       this.recoveredFromBackup = false;
@@ -696,6 +697,17 @@
 
     saveSkin(id) {
       this.storage.setItem(this.keys.skin, id);
+    }
+
+    loadSkinArt(defaultValue = true) {
+      const value = this.storage.getItem(this.keys.skinArt);
+      if (value === 'on') return true;
+      if (value === 'off') return false;
+      return defaultValue;
+    }
+
+    saveSkinArt(enabled) {
+      this.storage.setItem(this.keys.skinArt, enabled ? 'on' : 'off');
     }
 
     loadCustomCalendars() {

@@ -245,8 +245,8 @@ internal static class Program
             skinButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var skinMenu = skinButton.ContextMenu;
             var options = skinMenu.Items.OfType<MenuItem>().Where(item => item.IsCheckable).ToList();
-            Check(options.Count == 10 && options.Count(item => item.IsChecked) == 1 &&
-                options.Single(item => item.IsChecked).Header as string == "浅绿卡片", "skin picker offers ten choices with one active skin");
+            Check(options.Count == 40 && options.Count(item => item.IsChecked) == 1 &&
+                options.Single(item => item.IsChecked).Header as string == "浅绿卡片", "skin picker offers forty choices with one active skin");
             var originalBackground = reopened.Background;
             options.Single(item => Equals(item.Header, "午夜蓝")).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
             skinMenu.IsOpen = false;
