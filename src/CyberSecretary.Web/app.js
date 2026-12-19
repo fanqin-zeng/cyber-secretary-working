@@ -1330,7 +1330,9 @@
     dom.calendarCoverageLabel.textContent = '已收录法定日历：' + calendar.coveredYears.join('、') + ' 年';
     dom.calendarLicensePre.textContent =
       '日历数据：NateScarlet/holiday-cn\nhttps://github.com/NateScarlet/holiday-cn\n' +
-      '依据国务院年度节假日公告，2026 年公告：\nhttps://www.gov.cn/zhengce/content/202511/content_7047090.htm\n\n' +
+      '依据国务院年度节假日公告：\n' +
+      '2026 年：https://www.gov.cn/zhengce/content/202511/content_7047090.htm\n' +
+      '2027 年：https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm\n\n' +
       (window.__CALENDAR_LICENSE__ || 'MIT License');
   }
 

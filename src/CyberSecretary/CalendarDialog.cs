@@ -60,7 +60,7 @@ internal sealed class CalendarDialog : Window
         {
             var assembly = typeof(WorkCalendar).Assembly;
             using var reader = new StreamReader(assembly.GetManifestResourceStream("CyberSecretary.Core.Calendars.LICENSE")!);
-            MessageBox.Show(this, "日历数据：NateScarlet/holiday-cn\nhttps://github.com/NateScarlet/holiday-cn\n依据国务院年度节假日公告，2026 年公告：\nhttps://www.gov.cn/zhengce/content/202511/content_7047090.htm\n\n" + reader.ReadToEnd(), "数据来源与许可", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, "日历数据：NateScarlet/holiday-cn\nhttps://github.com/NateScarlet/holiday-cn\n依据国务院年度节假日公告：\n2026 年：https://www.gov.cn/zhengce/content/202511/content_7047090.htm\n2027 年：https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm\n\n" + reader.ReadToEnd(), "数据来源与许可", MessageBoxButton.OK, MessageBoxImage.Information);
         };
         holidayPanel.Children.Add(license);
         void UpdateRuleDisplay()

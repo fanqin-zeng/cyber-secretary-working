@@ -62,7 +62,9 @@ for (const file of fs.readdirSync(calendarsDir).filter((f) => f.endsWith('.json'
   calendar.importCalendar(fs.readFileSync(path.join(calendarsDir, file), 'utf8'));
 }
 
-check(JSON.stringify(calendar.coveredYears) === JSON.stringify([2025, 2026]), 'embedded calendars load');
+check(JSON.stringify(calendar.coveredYears) === JSON.stringify([2025, 2026, 2027]), 'embedded calendars load');
+check(calendar.isWorkday(D('2027-01-01')) === false, '2027 New Year Day is off');
+check(calendar.isWorkday(D('2027-01-31')) === true, '2027 Spring Festival Sunday make-up workday');
 check(calendar.isWorkday(D('2026-10-01')) === false, 'National Day weekday is off');
 check(calendar.isWorkday(D('2026-10-10')) === true, 'Saturday make-up workday');
 check(calendar.isWorkday(D('2026-09-20')) === true, 'Sunday make-up workday');
@@ -72,7 +74,7 @@ check(calendar.isWorkday(D('2026-02-28')) === true, 'last Saturday overlaps make
 check(calendar.isWorkday(D('2026-02-21')) === false, 'no replacement Saturday for overlapping month');
 check(calendar.workdayPosition(D('2026-02-27'), D('2026-03-02')) === 3, 'overlapping last Saturday counted once');
 check(calendar.isWorkday(D('2026-09-26')) === true, 'extra last Saturday overrides holiday');
-check(calendar.isWorkday(D('2027-01-04')) === null, 'unpublished calendar is unknown');
+check(calendar.isWorkday(D('2028-01-04')) === null, 'unpublished calendar is unknown');
 
 // Rest day rule modes
 calendar.restDays = RestDayRule.TwoDayWeekend;
@@ -80,7 +82,7 @@ check(
   calendar.isWorkday(D('2026-10-10')) === false &&
     calendar.isWorkday(D('2026-11-28')) === false &&
     calendar.isWorkday(D('2026-10-01')) === true &&
-    calendar.isWorkday(D('2027-01-04')) === true,
+    calendar.isWorkday(D('2028-01-04')) === true,
   'two-day weekend uses only weekdays, independent of holidays, makeup days and calendar coverage'
 );
 check(
@@ -108,7 +110,7 @@ check(calendar.workdayPosition(D('2026-11-02'), D('2026-11-02')) === 1, 'today i
 check(calendar.workdayPosition(D('2026-11-02'), D('2026-11-03')) === 2, 'tomorrow is second workday');
 check(calendar.workdayPosition(D('2026-11-27'), D('2026-11-28')) === 2, 'extra Saturday affects countdown');
 check(calendar.workdayPosition(D('2026-09-30'), D('2026-10-08')) === 2, 'count skips National Day holiday');
-check(calendar.workdayPosition(D('2026-12-01'), D('2027-02-01')) === 5, 'far deadlines do not need unpublished year');
+check(calendar.workdayPosition(D('2027-12-01'), D('2028-02-01')) === 5, 'far deadlines do not need unpublished year');
 
 check(TaskRules.urgency(makeItem('a', '2026-11-02', 1), D('2026-11-02'), calendar) === TaskUrgency.Critical, 'important due today red');
 check(TaskRules.urgency(makeItem('a', '2026-11-03', 1), D('2026-11-02'), calendar) === TaskUrgency.Critical, 'important due tomorrow red');
@@ -118,9 +120,9 @@ check(TaskRules.urgency(makeItem('a', '2026-11-05', 0), D('2026-11-02'), calenda
 check(TaskRules.urgency(makeItem('a', '2026-11-06', 5), D('2026-11-02'), calendar) === TaskUrgency.Normal, 'fifth workday excluded from yellow');
 check(TaskRules.urgency(makeItem('a', '2026-11-02', 1, TaskState.Completed), D('2026-11-02'), calendar) === TaskUrgency.Normal, 'completed important task is excluded from reminders');
 check(TaskRules.urgency(makeItem('a', '2026-11-01', 5, TaskState.Completed), D('2026-11-02'), calendar) === TaskUrgency.Normal, 'completed past deadline does not become urgent');
-check(TaskRules.urgency(makeItem('a', '2027-01-05', 5, TaskState.Completed), D('2027-01-01'), calendar) === TaskUrgency.Normal, 'completion overrides a missing calendar');
+check(TaskRules.urgency(makeItem('a', '2028-01-05', 5, TaskState.Completed), D('2028-01-01'), calendar) === TaskUrgency.Normal, 'completion overrides a missing calendar');
 check(TaskRules.urgency(makeItem('a', '2026-11-01', 1), D('2026-11-02'), calendar) === TaskUrgency.Critical, 'past important deadline remains red');
-check(TaskRules.urgency(makeItem('a', '2027-01-05', 1), D('2026-12-31'), calendar) === TaskUrgency.Unknown, 'unknown near-year calendar does not guess urgency');
+check(TaskRules.urgency(makeItem('a', '2028-01-05', 1), D('2027-12-31'), calendar) === TaskUrgency.Unknown, 'unknown near-year calendar does not guess urgency');
 
 // Sorting & automatic status transitions
 const completed = makeItem('complete', '2026-11-01', 0, TaskState.Completed);
@@ -235,11 +237,11 @@ check(corruptRejected && mockStorage.getItem(store.keys.tasks) === 'null', 'corr
 // Placeholder calendar rejected
 let placeholderRejected = false;
 try {
-  calendar.importCalendar('{"year":2027,"papers":[],"days":[]}');
+  calendar.importCalendar('{"year":2028,"papers":[],"days":[]}');
 } catch {
   placeholderRejected = true;
 }
-check(placeholderRejected && !calendar.coveredYears.includes(2027), 'unpublished placeholder import rejected');
+check(placeholderRejected && !calendar.coveredYears.includes(2028), 'unpublished placeholder import rejected');
 
 // Demo tasks validity & serialization roundtrip
 const demoTasks = createDemoTasks(D('2026-11-02'));

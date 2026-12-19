@@ -8,7 +8,9 @@ DateTime D(string text) => DateTime.ParseExact(text, "yyyy-MM-dd", null);
 TaskItem Item(string title, string due, int importance = 0, TaskState state = TaskState.InProgress) => new()
 { Title = title, StartAt = D("2025-01-01"), EndAt = D(due).AddHours(18), Importance = importance, Status = state };
 
-Check(calendar.CoveredYears.SequenceEqual(new[] { 2025, 2026 }), "embedded calendars load");
+Check(calendar.CoveredYears.SequenceEqual(new[] { 2025, 2026, 2027 }), "embedded calendars load");
+Check(calendar.IsWorkday(D("2027-01-01")) == false, "2027 New Year Day is off");
+Check(calendar.IsWorkday(D("2027-01-31")) == true, "2027 Spring Festival Sunday make-up workday");
 Check(calendar.IsWorkday(D("2026-10-01")) == false, "National Day weekday is off");
 Check(calendar.IsWorkday(D("2026-10-10")) == true, "Saturday make-up workday");
 Check(calendar.IsWorkday(D("2026-09-20")) == true, "Sunday make-up workday");
@@ -18,10 +20,10 @@ Check(calendar.IsWorkday(D("2026-02-28")) == true, "last Saturday overlaps make-
 Check(calendar.IsWorkday(D("2026-02-21")) == false, "no replacement Saturday for overlapping month");
 Check(calendar.WorkdayPosition(D("2026-02-27"), D("2026-03-02")) == 3, "overlapping last Saturday counted once");
 Check(calendar.IsWorkday(D("2026-09-26")) == true, "extra last Saturday overrides holiday");
-Check(calendar.IsWorkday(D("2027-01-04")) == null, "unpublished calendar is unknown");
+Check(calendar.IsWorkday(D("2028-01-04")) == null, "unpublished calendar is unknown");
 calendar.RestDays = RestDayRule.TwoDayWeekend;
 Check(calendar.IsWorkday(D("2026-10-10")) == false && calendar.IsWorkday(D("2026-11-28")) == false &&
-      calendar.IsWorkday(D("2026-10-01")) == true && calendar.IsWorkday(D("2027-01-04")) == true,
+      calendar.IsWorkday(D("2026-10-01")) == true && calendar.IsWorkday(D("2028-01-04")) == true,
     "two-day weekend uses only weekdays, independent of holidays, makeup days and calendar coverage");
 Check(TaskRules.Urgency(Item("weekend", "2026-11-22", 1), D("2026-11-20"), calendar) == TaskUrgency.Critical,
     "weekend days are excluded from reminder counts");
@@ -37,7 +39,7 @@ Check(calendar.WorkdayPosition(D("2026-11-02"), D("2026-11-02")) == 1, "today is
 Check(calendar.WorkdayPosition(D("2026-11-02"), D("2026-11-03")) == 2, "tomorrow is second workday");
 Check(calendar.WorkdayPosition(D("2026-11-27"), D("2026-11-28")) == 2, "extra Saturday affects countdown");
 Check(calendar.WorkdayPosition(D("2026-09-30"), D("2026-10-08")) == 2, "count skips National Day holiday");
-Check(calendar.WorkdayPosition(D("2026-12-01"), D("2027-02-01")) == 5, "far deadlines do not need unpublished year");
+Check(calendar.WorkdayPosition(D("2027-12-01"), D("2028-02-01")) == 5, "far deadlines do not need unpublished year");
 Check(TaskRules.Urgency(Item("a", "2026-11-02", 1), D("2026-11-02"), calendar) == TaskUrgency.Critical, "important due today red");
 Check(TaskRules.Urgency(Item("a", "2026-11-03", 1), D("2026-11-02"), calendar) == TaskUrgency.Critical, "important due tomorrow red");
 Check(TaskRules.Urgency(Item("a", "2026-11-04", 5), D("2026-11-02"), calendar) == TaskUrgency.Soon, "third workday yellow");
@@ -46,9 +48,9 @@ Check(TaskRules.Urgency(Item("a", "2026-11-05", 0), D("2026-11-02"), calendar) =
 Check(TaskRules.Urgency(Item("a", "2026-11-06", 5), D("2026-11-02"), calendar) == TaskUrgency.Normal, "fifth workday excluded from yellow");
 Check(TaskRules.Urgency(Item("a", "2026-11-02", 1, TaskState.Completed), D("2026-11-02"), calendar) == TaskUrgency.Normal, "completed important task is excluded from reminders");
 Check(TaskRules.Urgency(Item("a", "2026-11-01", 5, TaskState.Completed), D("2026-11-02"), calendar) == TaskUrgency.Normal, "completed past deadline does not become urgent");
-Check(TaskRules.Urgency(Item("a", "2027-01-05", 5, TaskState.Completed), D("2027-01-01"), calendar) == TaskUrgency.Normal, "completion overrides a missing calendar");
+Check(TaskRules.Urgency(Item("a", "2028-01-05", 5, TaskState.Completed), D("2028-01-01"), calendar) == TaskUrgency.Normal, "completion overrides a missing calendar");
 Check(TaskRules.Urgency(Item("a", "2026-11-01", 1), D("2026-11-02"), calendar) == TaskUrgency.Critical, "past important deadline remains red");
-Check(TaskRules.Urgency(Item("a", "2027-01-05", 1), D("2026-12-31"), calendar) == TaskUrgency.Unknown, "unknown near-year calendar does not guess urgency");
+Check(TaskRules.Urgency(Item("a", "2028-01-05", 1), D("2027-12-31"), calendar) == TaskUrgency.Unknown, "unknown near-year calendar does not guess urgency");
 var completed = Item("complete", "2026-11-01", 0, TaskState.Completed);
 var late = Item("later", "2026-11-04"); var early = Item("earlier", "2026-11-03");
 Check(TaskRules.Sort(new[] { completed, late, early }).SequenceEqual(new[] { early, late, completed }), "completion primary, deadline secondary sorting");
@@ -112,6 +114,6 @@ try
 }
 finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
 bool placeholderRejected = false;
-try { calendar.Import("{\"year\":2027,\"papers\":[],\"days\":[]}"); } catch (InvalidDataException) { placeholderRejected = true; }
-Check(placeholderRejected && !calendar.CoveredYears.Contains(2027), "unpublished placeholder import rejected");
+try { calendar.Import("{\"year\":2028,\"papers\":[],\"days\":[]}"); } catch (InvalidDataException) { placeholderRejected = true; }
+Check(placeholderRejected && !calendar.CoveredYears.Contains(2028), "unpublished placeholder import rejected");
 Console.WriteLine($"\n{assertions} assertions passed.");
